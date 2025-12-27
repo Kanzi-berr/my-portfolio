@@ -1,0 +1,347 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+:root{
+    --color-white: hsl(252, 30%, 100%);
+    --color-primary: rgba(37, 28, 49, 1);
+    --color-nav: rgb(19, 7, 34);
+    --color-light: rgba(105, 59, 147, 1);
+    --color-trans : rgba(105, 59, 147, .3);
+    --border-raduis: 2rem;
+    --card-border-raduis: 1rem;
+    --btn-padding: 0.6rem 2rem;
+    --card-padding: 1rem;
+    --search-padding: 0.5rem 1rem;
+    --shadow: 0 0 5px rgba(0, 0, 0, .5);
+    --low-shadow: 0 0 5px rgba(0, 0, 0, .2);
+}
+@keyframes shake-hard {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    50% { transform: translateX(10px) rotate(5deg); }
+    75% { transform: translateX(-10px) rotate(-5deg); }
+    100% { transform: translateX(0); }
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+html, body {
+  background-color: #0a0014; 
+  line-height: 1.6;
+  color: var(--color-white);
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding-left:10%;
+    padding-right:10%;
+    gap: 20px;
+    
+}
+  
+.navbar{
+   
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-top:1rem ;
+    padding-bottom: 0.5rem;
+    background: rgba(0, 0, 0, 0.1);;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+.logo img {
+    width: 50px;
+}
+
+.logo img:hover{
+    text-decoration: none;
+    background: none;
+    color: white;
+}
+
+.navbar a{
+    position: relative;
+    font-size: 17px;
+    color: var(--color-white);
+    text-decoration: none;
+    font-weight: 500;
+   
+}
+.logo{
+    width: 100%;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+}
+
+.navlinks a::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: var(--color-light);
+    border-radius: 5px;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: .3s;
+}
+.navlinks a:hover{
+    transition: .3s;
+    color: var(--color-light);
+}
+.navlinks a:hover::after{
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.hero {
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px;
+    width: 80%;
+    margin: auto;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+.btn-primarys{
+    background: var(--color-primary);
+    color: white;
+    text-decoration: none;
+}
+
+.btns{
+    left: 0;
+    border: none;
+    display: inline-block;
+    padding: 10px;
+    font-weight: 500;
+    border-radius: 17px;
+    cursor: pointer;
+    transition: all 300ms ease;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow);
+}
+
+.btn-primarys:hover{
+    transition: .3s;
+    color: var(--color-light);
+}
+
+.intro{
+    padding: 40px;
+    width: 80%;
+    margin: auto;
+    margin-top: 60px;
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+.intro.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.intro h1{
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    padding-bottom: 4rem;
+    
+}
+
+.intro p{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+
+.experiences{
+    width: 100%;
+    padding-left: 2rem;
+}
+.experiences h1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4rem;
+}
+.experiences .imagegrid{
+    
+    object-fit: cover;
+    display: block;
+}
+.experiences .imagegrid img{
+    border-radius: var(--card-border-raduis);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.experiences .imagegrid img:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+}
+
+
+.what-tobe h1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 3rem;
+}
+
+.what-tobe p{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 3rem;
+    color: var(--color-light);
+}
+
+.what-tobe .img-langs{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 3rem;
+}
+
+.featured h1{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 2rem;
+}
+
+.gallery-container {
+    padding: 4rem;
+    position: relative;
+    width: 100%;
+    margin: 20px 0;
+
+}
+
+.gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 20px;
+    padding: 10px 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-light) rgba(0, 0, 0, 0.5);
+}
+
+.gallery::-webkit-scrollbar {
+    height: 8px;
+}
+
+.gallery::-webkit-scrollbar-track {
+    background: #ecf0f1;
+    border-radius: 10px;
+}
+
+.gallery::-webkit-scrollbar-thumb {
+    background: var(--color-light);
+    border-radius: 10px;
+}
+
+.gallery::-webkit-scrollbar-thumb:hover {
+    background: var(--color-light);
+}
+
+.image-card {
+    flex: 0 0 auto;
+    width: 280px;
+    height: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: var(--color-trans);
+}
+
+.image-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+    cursor: pointer;
+}
+
+.image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-content {
+    padding: 20px;
+}
+
+.image-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--color-light);
+}
+
+.image-description {
+    color: var(--color-white);
+    line-height: 1.5;
+}
+
+.contact h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 3rem;
+}
+
+.contact p{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 3rem;
+}
+.contact .button{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-container h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 3rem;
+}
+
+
+.light {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(
+    circle,
+        rgba(180, 120, 255, 0.4) 0%,
+        rgba(180, 120, 255, 0.1) 40%,
+        rgba(180, 120, 255, 0) 70%
+    );
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    mix-blend-mode: screen;
+    transition: none;
+    will-change: transform;
+}
